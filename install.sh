@@ -118,6 +118,20 @@ setup_theme_and_services() {
   fi
 }
 
+setup_system_rules() {
+  if [[ -f "${SCRIPT_DIR}/system/10-udisks2.rules" ]]; then
+    info "Applying Polkit rules for passwordless disk mounting (udisks2) in Files..."
+    if [[ -d "/etc/polkit-1/rules.d" ]]; then
+      sudo cp -a "${SCRIPT_DIR}/system/10-udisks2.rules" /etc/polkit-1/rules.d/10-udisks2.rules 2>/dev/null || {
+        warn "Could not copy /etc/polkit-1/rules.d/10-udisks2.rules with sudo directly, trying pkexec..."
+        pkexec cp -a "${SCRIPT_DIR}/system/10-udisks2.rules" /etc/polkit-1/rules.d/10-udisks2.rules || true
+      }
+      sudo chmod 644 /etc/polkit-1/rules.d/10-udisks2.rules 2>/dev/null || true
+      success "Polkit udisks2 rule applied."
+    fi
+  fi
+}
+
 setup_bootloader() {
   if [[ -f "/boot/limine.conf" && -f "${SCRIPT_DIR}/system/limine.conf" ]]; then
     read -rp "Do you want to apply Limine bootloader timer disabled (timeout: no)? [y/N]: " apply_boot
@@ -145,6 +159,7 @@ main() {
       install_packages
       install_configs
       setup_theme_and_services
+      setup_system_rules
       setup_bootloader
       success "All configurations and packages have been successfully restored!"
       ;;

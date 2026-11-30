@@ -95,13 +95,16 @@ Konfigurasi Hyprland tersimpan di:
 - **Layout Bawaan**: `monocle` (tiap window otomatis memenuhi workspace namun tetap mendukung tiling saat diubah via `Alt + A`).
 - **Gaps**: Inner `3px`, Outer `6px`.
 - **Corner Rounding**: `10px`.
-- **Window Opacity**:
-  - Window Aktif: `1.0` (100% solid).
-  - Window Tidak Aktif: `0.8` (80% transparan dengan background blur).
-- **Blur**: `enabled = true`, `size = 6`, `passes = 3`.
-- **Focus Behavior (`input.lua`)**:
+- **Window Opacity & Blur**:
+  - Window Aktif: `active_opacity = 1.0` (100% solid).
+  - Window Tidak Aktif: `inactive_opacity = 0.8` (80% transparan).
+  - **Efek Blur**: `enabled = true`, `size = 6`, `passes = 3` (window tidak aktif akan tembus pandang dengan efek frosted glass / blur halus).
+- **Animasi Perpindahan Workspace**:
+  - `hl.animation({ leaf = "workspaces", enabled = true, speed = 4.5, bezier = "easeOutQuint", style = "slide" })` — Animasi geser (slide) yang mulus dan responsif saat berpindah workspace.
+- **Mouse & Input Behavior (`input.lua`)**:
   - `follow_mouse = 0`: Window **tidak akan aktif hanya karena di-hover mouse**. Window baru aktif jika diklik atau dipindah via keyboard.
-  - `sensitivity = -0.15`, `accel_profile = "flat"`.
+  - `sensitivity = -0.15`: Pengaturan sensitivitas mouse yang disesuaikan.
+  - `accel_profile = "flat"`: **Mouse acceleration dinonaktifkan (raw input)** untuk pergerakan kursor yang konsisten dan akurat.
 - **Cursor No-Warps (`looknfeel.lua`)**:
   - `no_warps = true`, `warp_on_change_workspace = 0`: Kursor mouse tidak bergerak / melompat ke tengah layar saat ganti window atau workspace.
 - **Monitor (`monitors.lua`)**:
@@ -109,7 +112,15 @@ Konfigurasi Hyprland tersimpan di:
 
 ---
 
-### 5. Terminal Emulator & Shell
+### 5. Auto Mount Storage / Disk di Files (Nautilus)
+Konfigurasi tersimpan di:
+- `system/10-udisks2.rules` -> `/etc/polkit-1/rules.d/10-udisks2.rules`
+- **Udiskie Daemon**: Berjalan di background (`udiskie --automount --no-notify --no-tray`) untuk mendeteksi storage eksternal (USB / HDD / SSD eksternal) dan otomatis melakukan mount.
+- **Polkit Rule Passwordless Mount**: Aturan Polkit khusus (`10-udisks2.rules`) yang memberikan izin kepada user di grup `wheel` untuk melakukan mount, unmount, dan unlock partisi disk internal/eksternal secara langsung di aplikasi **Files (Nautilus)** tanpa memunculkan pop-up permintaan password root.
+
+---
+
+### 6. Terminal Emulator & Shell
 - **Default Terminal**: Kitty (`config/xdg-terminals.list` -> `kitty.desktop`).
 - **Kitty (`config/kitty/kitty.conf`)**:
   - Font: `JetBrainsMono Nerd Font 13.0`.
@@ -207,7 +218,14 @@ hyprctl reload
 hyprctl configerrors
 ```
 
-### Step 7: Atur Bootloader Limine (Opsional / Jika Diperlukan)
+### Step 7: Pasang Aturan Polkit Auto Mount Disk di Files
+Salin aturan Polkit agar klik storage / disk di Files (Nautilus) tidak meminta password:
+```bash
+sudo cp -a system/10-udisks2.rules /etc/polkit-1/rules.d/10-udisks2.rules
+sudo chmod 644 /etc/polkit-1/rules.d/10-udisks2.rules
+```
+
+### Step 8: Atur Bootloader Limine (Opsional / Jika Diperlukan)
 Untuk mematikan timer otomatis boot:
 ```bash
 sudo sed -i 's/^timeout:.*/timeout: no/' /boot/limine.conf
