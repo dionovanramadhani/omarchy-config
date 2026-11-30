@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "dionovan.active-layout",
+  "name": "Active Layout",
+  "version": "0.1.0",
+  "author": "dionovan",
+  "description": "Displays and toggles the active Hyprland window layout (Monocle or Tiled).",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "dionovan.cpu-usage",
+  "name": "CPU Usage",
+  "version": "0.1.0",
+  "author": "dionovan",
+  "description": "Displays CPU usage percentage in the bar.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  }
+}

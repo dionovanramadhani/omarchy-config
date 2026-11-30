@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "dionovan.open-apps",
+  "name": "Open Apps",
+  "version": "0.1.0",
+  "author": "dionovan",
+  "description": "Displays open apps on the active workspace in the bar.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  }
+}

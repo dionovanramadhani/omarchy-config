@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "dionovan.ram-usage",
+  "name": "RAM Usage",
+  "version": "0.1.0",
+  "author": "dionovan",
+  "description": "Displays RAM usage in the bar.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  }
+}

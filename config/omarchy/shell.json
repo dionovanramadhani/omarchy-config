@@ -1,0 +1,79 @@
+{
+  "bar": {
+    "background": "opaque",
+    "layout": {
+      "center": [],
+      "centerBegin": [],
+      "centerEnd": [],
+      "left": [
+        {
+          "id": "dionovan.menu"
+        },
+        {
+          "id": "omarchy.workspaces"
+        },
+        {
+          "id": "dionovan.open-apps"
+        }
+      ],
+      "right": [
+        {
+          "id": "dionovan.active-layout"
+        },
+        {
+          "id": "dionovan.ram-usage"
+        },
+        {
+          "id": "dionovan.cpu-usage"
+        },
+        {
+          "id": "dionovan.audio"
+        },
+        {
+          "id": "omarchy.network"
+        },
+        {
+          "id": "omarchy.monitor"
+        },
+        {
+          "format": "ddd dd MMM HH:mm",
+          "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.clock",
+          "verticalFormat": "HH\n—\nmm"
+        }
+      ],
+      "tray": []
+    },
+    "position": "top"
+  },
+  "cloneSourceRestores": [
+    "dionovan.menu",
+    "dionovan.audio"
+  ],
+  "disabledPlugins": [
+    "omarchy.menu",
+    "omarchy.audio"
+  ],
+  "dock": {
+    "pinned": [
+      "org.gnome.Nautilus",
+      "chromium",
+      "kitty",
+      "omacalc",
+      "omawrite",
+      "X",
+      "YouTube"
+    ],
+    "position": "bottom"
+  },
+  "idle": {
+    "lock": 0,
+    "screensaver": 0
+  },
+  "plugins": [
+    {
+      "id": "dionovan.window-switcher"
+    }
+  ],
+  "version": 1
+}

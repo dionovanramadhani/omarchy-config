@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "dionovan.window-switcher",
+  "name": "Window Switcher",
+  "version": "1.0.0",
+  "author": "dionovan",
+  "description": "Windows-style Alt+Tab visual window switcher for the active workspace",
+  "kinds": [
+    "overlay"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "overlay": "WindowSwitcher.qml"
+  }
+}

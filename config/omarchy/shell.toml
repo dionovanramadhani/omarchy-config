@@ -1,0 +1,13 @@
+[font]
+base-size = 12
+body = 14
+
+[bar]
+size-horizontal = 36
+icon-slot = 30
+icon-font = 15
+icon-canvas = 18
+icon-size = 14
+
+[spacing]
+scale = 1.15
