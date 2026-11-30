@@ -137,13 +137,25 @@ Konfigurasi tersimpan di:
 
 ---
 
-### 6. Bootloader Limine Tanpa Timer
+### 7. Bootloader Limine Tanpa Timer
 - Konfigurasi tersimpan di: `system/limine.conf`.
 - Mengatur `timeout: no` pada `/boot/limine.conf` agar bootloader tidak menghitung mundur (countdown) beberapa detik dan tidak otomatis boot ke OS tanpa konfirmasi manual user.
 
 ---
 
-### 7. Daftar Aplikasi & Paket Terpasang
+### 8. System Preferences, Audio, Font & Utilities
+- **GNOME / GTK & Dconf (`config/dconf/settings.ini`)**: Dark color scheme (`prefer-dark`), icon theme `Yaru-olive`, cursor size `24`, dan Nautilus file manager `default-folder-viewer='list-view'`.
+- **Fontconfig (`config/fontconfig/fonts.conf`)**: Menetapkan `JetBrainsMono Nerd Font` sebagai prioritas pertama font monospace sistem.
+- **Git Global Config (`config/git/config`)**: Konfigurasi nama, email, pull rebase, histogram diff, dan git shortcuts.
+- **Audio & Bluetooth (`config/wireplumber/`)**: Auto-connect Bluetooth A2DP audio profiles dan pencegahan suspend otomatis pada DAC/Speaker USB (KEF LSX II).
+- **Dictation & Speech-to-Text (`config/superwhisper/`)**: Shortcut dictation `Ctrl+Alt+Space`, auto-start login, dan symlink plugin menubar Omarchy.
+- **Autostart Services (`config/autostart/`)**: Limine Snapper notify, Fcitx5 daemon, dan print applet.
+- **XDG Desktop Portal (`config/xdg-desktop-portal/`)**: Integrasi backend Hyprland & GTK portal untuk Wayland screen sharing.
+- **Resource Monitor (`config/btop/btop.conf`)**: Tampilan btop tersinkron dengan tema sistem Gruvbox.
+
+---
+
+### 9. Daftar Aplikasi & Paket Terpasang
 - `packages/pacman-explicit.txt` — Daftar 201 paket eksplisit pacman (arch native & omarchy repository).
 - `packages/pacman-explicit-with-version.txt` — Paket lengkap beserta nomor versi saat ini.
 - `packages/brew-list.txt` — Paket Homebrew (`go`, dll.).
@@ -202,6 +214,21 @@ cp -a home/.zshrc ~/.zshrc
 # Desktop entries
 mkdir -p ~/.local/share/applications
 cp -a local-share/applications/*.desktop ~/.local/share/applications/ 2>/dev/null || true
+
+# System preferences, fontconfig, git, and utilities
+mkdir -p ~/.config/fontconfig ~/.config/git ~/.config/autostart ~/.config/superwhisper ~/.config/wireplumber ~/.config/btop ~/.config/xdg-desktop-portal ~/.config/fcitx5
+cp -a config/fontconfig/* ~/.config/fontconfig/ 2>/dev/null || true
+cp -a config/git/* ~/.config/git/ 2>/dev/null || true
+cp -a config/autostart/* ~/.config/autostart/ 2>/dev/null || true
+cp -a config/superwhisper/* ~/.config/superwhisper/ 2>/dev/null || true
+cp -a config/wireplumber/* ~/.config/wireplumber/ 2>/dev/null || true
+cp -a config/btop/* ~/.config/btop/ 2>/dev/null || true
+cp -a config/xdg-desktop-portal/* ~/.config/xdg-desktop-portal/ 2>/dev/null || true
+cp -a config/fcitx5/* ~/.config/fcitx5/ 2>/dev/null || true
+cp -a config/hyprland-mimeapps.list ~/.config/ 2>/dev/null || true
+
+# Apply dconf settings
+dconf load / < config/dconf/settings.ini 2>/dev/null || true
 ```
 
 ### Step 5: Atur Default Shell ke Zsh

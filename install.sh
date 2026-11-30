@@ -97,6 +97,33 @@ install_configs() {
   mkdir -p "${HOME}/.local/share/applications"
   cp -a "${SCRIPT_DIR}/local-share/applications/"*.desktop "${HOME}/.local/share/applications/" 2>/dev/null || true
   success "Desktop entries restored."
+
+  info "Applying system utilities, fontconfig, git, and media configs..."
+  mkdir -p "${HOME}/.config/fontconfig" "${HOME}/.config/git" "${HOME}/.config/autostart"
+  mkdir -p "${HOME}/.config/superwhisper" "${HOME}/.config/wireplumber" "${HOME}/.config/btop"
+  mkdir -p "${HOME}/.config/xdg-desktop-portal" "${HOME}/.config/fcitx5"
+
+  cp -a "${SCRIPT_DIR}/config/fontconfig/"* "${HOME}/.config/fontconfig/" 2>/dev/null || true
+  cp -a "${SCRIPT_DIR}/config/git/"* "${HOME}/.config/git/" 2>/dev/null || true
+  cp -a "${SCRIPT_DIR}/config/autostart/"* "${HOME}/.config/autostart/" 2>/dev/null || true
+  cp -a "${SCRIPT_DIR}/config/superwhisper/"* "${HOME}/.config/superwhisper/" 2>/dev/null || true
+  cp -a "${SCRIPT_DIR}/config/wireplumber/"* "${HOME}/.config/wireplumber/" 2>/dev/null || true
+  cp -a "${SCRIPT_DIR}/config/btop/"* "${HOME}/.config/btop/" 2>/dev/null || true
+  cp -a "${SCRIPT_DIR}/config/xdg-desktop-portal/"* "${HOME}/.config/xdg-desktop-portal/" 2>/dev/null || true
+  cp -a "${SCRIPT_DIR}/config/fcitx5/"* "${HOME}/.config/fcitx5/" 2>/dev/null || true
+  cp -a "${SCRIPT_DIR}/config/hyprland-mimeapps.list" "${HOME}/.config/" 2>/dev/null || true
+
+  # Link superwhisper omarchy plugin if superwhisper is installed
+  if [[ -d "/opt/superwhisper/assets/omarchy-plugin/superwhisper-panel" ]]; then
+    ln -sf /opt/superwhisper/assets/omarchy-plugin/superwhisper-panel "${HOME}/.config/omarchy/plugins/superwhisper-panel"
+  fi
+
+  # Apply dconf settings (GNOME & GTK themes, icons, nautilus layout)
+  if command -v dconf &>/dev/null && [[ -f "${SCRIPT_DIR}/config/dconf/settings.ini" ]]; then
+    info "Applying dconf preferences (theme, icons, nautilus)..."
+    dconf load / < "${SCRIPT_DIR}/config/dconf/settings.ini" || true
+  fi
+  success "All environment and application configs restored."
 }
 
 setup_theme_and_services() {
